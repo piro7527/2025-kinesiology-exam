@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Number Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Target Number</h1>
+
+        <div class="input-group">
+            <input type="number" id="inputNum" min="1" max="10" placeholder="#">
+            <button onclick="generateNumber()">EXECUTE</button>
+        </div>
+
+        <div class="display-area">
+            <div id="result" class="result">--</div>
+        </div>
+        <div id="errorMsg" class="error-msg">Input must be 1-10</div>
+    </div>
+
+    <script>
+        function generateNumber() {
+            const inputEl = document.getElementById('inputNum');
+            const resultEl = document.getElementById('result');
+            const errorEl = document.getElementById('errorMsg');
+
+            const inputValue = parseInt(inputEl.value);
+
+            // Validation
+            if (isNaN(inputValue) || inputValue < 1 || inputValue > 10) {
+                errorEl.classList.add('visible');
+                resultEl.classList.remove('show');
+                return;
+            }
+            errorEl.classList.remove('visible');
+
+            // Logic: Pick random 1-10 excluding input
+            const candidates = [];
+            for (let i = 1; i <= 10; i++) {
+                if (i !== inputValue) {
+                    candidates.push(i);
+                }
+            }
+
+            // Random selection
+            const randomIndex = Math.floor(Math.random() * candidates.length);
+            const finalNumber = candidates[randomIndex];
+
+            // Animation Effect
+            let counter = 0;
+            const maxShuffles = 10;
+            const interval = setInterval(() => {
+                resultEl.textContent = Math.floor(Math.random() * 10) + 1;
+                resultEl.classList.add('show');
+                counter++;
+
+                if (counter > maxShuffles) {
+                    clearInterval(interval);
+                    resultEl.textContent = finalNumber;
+                }
+            }, 50);
+        }
+
+        // Allow Enter key
+        document.getElementById('inputNum').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                generateNumber();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
