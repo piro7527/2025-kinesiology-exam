@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025年度 運動学実習本試験</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f0f0;
+            font-family: 'Zen Kaku Gothic New', sans-serif;
+            color: #333;
+        }
+
+        .slide-container {
+            width: 1280px; /* 16:9 Aspect Ratio Base */
+            height: 720px;
+            background: linear-gradient(135deg, #ffffff 0%, #f7f9fc 100%);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 60px 80px;
+            box-sizing: border-box;
+        }
+
+        .header {
+            border-bottom: 4px solid #2c3e50;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin: 0;
+            color: #2c3e50;
+            letter-spacing: 0.05em;
+        }
+
+        .header-decorative {
+            font-size: 18px;
+            color: #7f8c8d;
+            font-weight: 700;
+        }
+
+        .content {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-content: start;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid #3498db;
+        }
+
+        .info-card.important {
+            border-left-color: #e74c3c;
+            background: #fff5f5;
+        }
+        
+        .info-card h2 {
+            font-size: 24px;
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-card p {
+            font-size: 28px;
+            margin: 0;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+        
+        .info-card .sub-text {
+            font-size: 18px;
+            font-weight: 400;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .details-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .details-list li {
+            font-size: 24px;
+            margin-bottom: 16px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .details-list li::before {
+            content: "•";
+            color: #3498db;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: auto;
+            text-align: right;
+            font-size: 16px;
+            color: #bdc3c7;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <div class="header">
+            <h1>2025年度 運動学実習本試験</h1>
+            <span class="header-decorative">Exam Details</span>
+        </div>
+
+        <div class="content">
+            <div class="left-column" style="display: flex; flex-direction: column; gap: 24px;">
+                <div class="info-card">
+                    <h2>日時</h2>
+                    <p>2025年12月18日（木）<br>5限目</p>
+                    <p class="sub-text">※4限目は総括を行います</p>
+                </div>
+
+                <div class="info-card">
+                    <h2>実施時間</h2>
+                    <p>80分</p>
+                </div>
+            </div>
+
+            <div class="right-column" style="display: flex; flex-direction: column; gap: 24px;">
+                 <div class="info-card important">
+                    <h2>注意事項</h2>
+                    <p style="color: #c0392b;">持ち込み一切不可</p>
+                </div>
+
+                <div class="info-card">
+                    <h2>評価 / 内容</h2>
+                    <ul class="details-list">
+                        <li><strong>評価割合：</strong> 全体の40%</li>
+                        <li><strong>内容：</strong> 授業で扱った運動学について</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            2025 Kinesiology Practical Exam
+        </div>
+    </div>
+</body>
+</html>
